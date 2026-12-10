@@ -126,6 +126,39 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--label);display:flex;flex-w
 @media (max-width:699px){.top nav,.top .btn{display:none}.top .pill{margin-inline-start:auto}.cta .btn{flex:1 1 100%}.vis{min-height:380px}.band{border-radius:24px}}
 @media (min-width:700px){.two{grid-template-columns:1fr 1fr}.steps{grid-template-columns:auto repeat(3,1fr);gap:24px}.gal{grid-auto-flow:initial;grid-template-columns:repeat(6,1fr);overflow:visible}.also{grid-template-columns:1fr 1fr}.band{grid-template-columns:1.1fr 1fr}}
 @media (min-width:920px){.hero{grid-template-columns:1.05fr 1fr}.vis{min-height:520px}}
+.ph{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:36px}
+.ph h2{font-weight:500;font-size:clamp(32px,5vw,58px);letter-spacing:-.035em;line-height:1.08;margin:0 0 14px}
+.ph h2 .dim{color:var(--label);font-weight:300}
+.ph p{margin:0;max-width:560px;font-size:clamp(15px,1.5vw,17px);color:var(--muted)}
+.psw{display:inline-flex;gap:4px;margin-top:28px;padding:4px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.psw button{font:inherit;font-size:14px;font-weight:500;border:0;background:transparent;color:var(--muted);border-radius:999px;padding:9px 18px;cursor:pointer;transition:background .2s,color .2s}
+.psw button.on{background:var(--plum);color:var(--on-plum)}
+.pgrid{display:grid;gap:16px}
+.pgrid[hidden]{display:none}
+.pc{position:relative;display:flex;flex-direction:column;border:1px solid var(--line2);background:var(--card);border-radius:16px;padding:28px;transition:border-color .2s,transform .2s}
+.pc:hover{border-color:var(--label)}
+.pc h3{margin:0;font-size:18px;font-weight:500;color:var(--ink)}
+.pc .ps{margin:6px 0 0;font-size:14px;color:var(--muted);min-height:1.6em}
+.pc .pr{display:flex;align-items:baseline;gap:6px;margin:22px 0 24px}
+.pc .pr b{font-size:40px;font-weight:500;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.pc .pr span{font-size:14px;font-weight:500;color:var(--label)}
+.pc .pb{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:10px;border:1px solid var(--line2);font-size:14.5px;font-weight:500;color:var(--ink);transition:background .15s,transform .1s}
+.pc .pb:hover{background:var(--soft)}.pc .pb:active{transform:scale(.98)}
+.pc hr{border:0;height:1px;background:var(--line);margin:24px 0;width:100%}
+.pc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;font-size:14.5px;color:var(--muted)}
+.pc li{display:flex;gap:12px;align-items:flex-start}
+.pc li::before{content:"";flex:none;width:9px;height:5px;margin-top:7px;border-left:1.8px solid var(--label);border-bottom:1.8px solid var(--label);transform:rotate(-45deg)}
+.pc.hl{background:var(--deep);border-color:var(--deep);box-shadow:0 30px 60px -30px rgba(42,10,28,.6)}
+.pc.hl::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:16px 16px 0 0;background:#FF7A0F}
+.pc.hl h3,.pc.hl .pr b{color:#fff}.pc.hl .ps,.pc.hl ul{color:#D9C6D0}.pc.hl .pr span{color:#B49AA8}
+.pc.hl hr{background:#4A2A3B}
+.pc.hl li::before{border-color:#FF9A4D}
+.pc.hl .pb{background:#fff;border-color:#fff;color:#2A0A1C}.pc.hl .pb:hover{background:#F3E8EE}
+.pc .tagp{position:absolute;top:26px;inset-inline-end:24px;background:#FF7A0F;color:#fff;border-radius:999px;padding:3px 10px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.pnote{display:flex;align-items:center;justify-content:center;gap:10px;margin:36px 0 0;font-size:14px;color:var(--label);text-align:center}
+.pnote i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--line2)}
+@media (min-width:860px){.pgrid{grid-template-columns:repeat(3,1fr)}.pc.hl{transform:translateY(-8px)}}
+html[lang="dv"] .pc ul,html[lang="dv"] .pc .ps{line-height:2}
 @font-face{font-family:"A Ilham Uni";src:url(https://photo.threetimes.tech/fonts/a-ilham-uni.ttf) format("truetype");font-display:swap}
 html[lang="dv"] body{font-family:"A Ilham Uni",Poppins,"Noto Sans Thaana",system-ui,sans-serif;font-synthesis:none}
 html[lang="dv"] body *{letter-spacing:0!important}
@@ -201,16 +234,15 @@ html[dir="rtl"] details.vid summary::before{transform:scaleX(-1)}
 </div></section>
 
 <section id="pricing" style="padding-top:0"><div class="w">
-<span class="kick"><span data-dv="އަގުތައް">Pricing</span></span>
-<h2><span data-dv="ބޭނުންކުރާ ވަރަށް އެކަނި ފައިސާ">Pay only for what you use</span></h2>
-<div class="two">
-<div class="price"><h3 data-dv="ފޮޓޯ ބޮޓް">Photo Bot</h3><p class="note" data-dv="އެއް ކްރެޑިޓުން އެއް ޕޯސްޓަރު. ފުރަތަމަ 5 ހިލޭ.">One credit makes one poster. First 5 are free.</p>
-<div id="ppb"><div class="plan"><span><b>Starter</b><small><bdi dir="ltr">150</bdi> <span data-dv="ޕޯސްޓަރު">posters</span></small></span><span class="p"><bdi dir="ltr">MVR 50</bdi></span></div><div class="plan hl"><span><b>Pro</b><small><bdi dir="ltr">400</bdi> <span data-dv="ޕޯސްޓަރު">posters</span></small></span><span class="p"><bdi dir="ltr">MVR 100</bdi></span></div><div class="plan"><span><b>Business</b><small><bdi dir="ltr">1,200</bdi> <span data-dv="ޕޯސްޓަރު">posters</span></small></span><span class="p"><bdi dir="ltr">MVR 250</bdi></span></div></div>
-<a class="btn sm" href="https://photo.threetimes.tech" target="_blank" rel="noopener"><span data-dv="ފޮޓޯ ބޮޓް ހިލޭ ބައްލަވާ">Try Photo Bot free</span></a></div>
-<div class="price"><h3 data-dv="އިންޕުޓް ޓެކްސް ކެޕްޗަރ">Input Tax Capture</h3><p class="note" data-dv="ބިލްތައް ކިޔާ ވަރަކަށް ކްރެޑިޓް ބޭނުންވޭ.">Credits are used as your bills are read.</p>
-<div id="ptx"><div class="plan"><span><b>DHEN OKAY</b><small><bdi dir="ltr">250</bdi> <span data-dv="ކްރެޑިޓް">credits</span></small></span><span class="p"><bdi dir="ltr">MVR 150</bdi></span></div><div class="plan hl"><span><b>SALHI</b><small><bdi dir="ltr">500</bdi> <span data-dv="ކްރެޑިޓް">credits</span></small></span><span class="p"><bdi dir="ltr">MVR 250</bdi></span></div><div class="plan"><span><b>ENME SALHI</b><small><bdi dir="ltr">1,100</bdi> <span data-dv="ކްރެޑިޓް">credits</span></small></span><span class="p"><bdi dir="ltr">MVR 500</bdi></span></div></div>
-<a class="btn sm out" href="https://tax.threetimes.tech" target="_blank" rel="noopener"><span data-dv="އެޕް ހުޅުވާ">Open the app</span></a></div>
-</div></div></section>
+<div class="ph">
+<h2><span data-dv="ފަސޭހަ އަގުތައް.">Simple pricing.</span><br><span class="dim" data-dv="ބޭނުންކުރާ ވަރަށް އެކަނި ފައިސާ.">Pay only for what you use.</span></h2>
+<p data-dv="ފުރަތަމަ 5 ޕޯސްޓަރު ހިލޭ. ފަހުން ބޭނުންވާ ޕެކޭޖެއް ގަންނަވާ. މަހު ފީއެއް ނެތް.">Your first 5 posters are free. After that, buy a package when you need one. No monthly fee.</p>
+<div class="psw" role="tablist" aria-label="Product"><button type="button" class="on" data-p="pb" role="tab" aria-selected="true" data-dv="ފޮޓޯ ބޮޓް">Photo Bot</button><button type="button" data-p="tx" role="tab" aria-selected="false" data-dv="އިންޕުޓް ޓެކްސް ކެޕްޗަރ">Input Tax Capture</button></div>
+</div>
+<div class="pgrid" id="ppb"></div>
+<div class="pgrid" id="ptx" hidden></div>
+<p class="pnote"><i></i><span data-dv="ބޭންކް ޓްރާންސްފަރއިން ފައިސާ ދައްކަވާ ސްލިޕް އަޕްލޯޑް ކުރައްވާ. ސްލިޕް ބެލުމަށްފަހު ކްރެޑިޓް އިތުރުވާނެ.">Pay by bank transfer and upload the slip. Credits are added once the slip is checked.</span></p>
+</div></section>
 
 <section style="padding-top:0"><div class="w">
 <span class="kick"><span data-dv="3 TIMES ގެ އިތުރު ޚިދުމަތްތައް">Also from 3 TIMES</span></span>
@@ -249,11 +281,20 @@ var SB='https://ndfwjqoxnxydndsmqndn.supabase.co/rest/v1/',K='sb_publishable_yzW
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function num(n){return Number(n).toLocaleString('en-US')}
 function get(p){return fetch(SB+p,{headers:{apikey:K}}).then(function(x){if(!x.ok)throw 0;return x.json()})}
-function row(name,credits,price,en,dv,hl){return '<div class="plan'+(hl?' hl':'')+'"><span><b>'+esc(name)+'</b><small><bdi dir="ltr">'+num(credits)+'</bdi> <span data-dv="'+dv+'" data-en="'+en+'">'+(r.lang==='dv'?dv:en)+'</span></small></span><span class="p"><bdi dir="ltr">MVR '+num(price)+'</bdi></span></div>'}
-get('photobot_packages?select=name,credits,price_mvr,sort&active=eq.true&order=sort').then(function(a){if(!a.length)return;var mid=Math.floor((a.length-1)/2);
-  document.getElementById('ppb').innerHTML=a.map(function(p,i){return row(p.name,p.credits,p.price_mvr,'posters','ޕޯސްޓަރު',a.length>2&&i===mid)}).join('')}).catch(function(){});
-get('pricing_plans?select=name,credits,price,highlight,sort&active=eq.true&order=price').then(function(a){if(!a.length)return;
-  document.getElementById('ptx').innerHTML=a.map(function(p){return row(p.name,p.credits,p.price,'credits','ކްރެޑިޓް',p.highlight)}).join('')}).catch(function(){});
+function T(en,dv){return '<span data-en="'+en+'" data-dv="'+dv+'">'+(r.lang==='dv'?dv:en)+'</span>'}
+function card(o){return '<article class="pc'+(o.hl?' hl':'')+'">'+(o.hl?'<span class="tagp">'+T('Most popular','އެންމެ މަޤުބޫލު')+'</span>':'')+'<h3>'+esc(o.name)+'</h3><p class="ps">'+o.sub+'</p><div class="pr"><b><bdi dir="ltr">MVR '+num(o.price)+'</bdi></b></div><a class="pb" href="'+o.href+'" target="_blank" rel="noopener">'+o.cta+' <span class="ar" aria-hidden="true">→</span></a><hr><ul>'+o.feats.map(function(f){return '<li><span>'+f+'</span></li>'}).join('')+'</ul></article>'}
+function per(p,c){return (p/c).toFixed(2)}
+function pb(a){var mid=Math.floor((a.length-1)/2);document.getElementById('ppb').innerHTML=a.map(function(p,i){return card({name:p.name,price:p.price_mvr,hl:a.length>2&&i===mid,href:'https://photo.threetimes.tech',cta:T('Try Photo Bot free','ފޮޓޯ ބޮޓް ހިލޭ ބައްލަވާ'),
+  sub:'<bdi dir="ltr">'+num(p.credits)+'</bdi> '+T('posters','ޕޯސްޓަރު'),
+  feats:['<bdi dir="ltr">MVR '+per(p.price_mvr,p.credits)+'</bdi> '+T('per poster','ޕޯސްޓަރަކަށް'),T('Background removal included','ބެކްގްރައުންޑް ނައްތާލުން ހިމެނޭ'),T('All 18 frames and offer stickers','18 ފްރޭމާއި އޮފަރ ސްޓިކަރު'),T('Names in English and Dhivehi','އިނގިރޭސި އަދި ދިވެހި ނަން'),T('Save or send to Telegram','ސޭވް ކުރުން ނުވަތަ ޓެލެގްރާމަށް ފޮނުވުން')]})}).join('')}
+function tx(a){var any=a.some(function(p){return p.highlight}),mid=Math.floor((a.length-1)/2);document.getElementById('ptx').innerHTML=a.map(function(p,i){return card({name:p.name,price:p.price,hl:any?p.highlight:(a.length>2&&i===mid),href:'https://tax.threetimes.tech',cta:T('Open the app','އެޕް ހުޅުވާ'),
+  sub:'<bdi dir="ltr">'+num(p.credits)+'</bdi> '+T('credits','ކްރެޑިޓް'),
+  feats:['<bdi dir="ltr">MVR '+per(p.price,p.credits)+'</bdi> '+T('per page or photo','ޞަފްޙާއަކަށް ނުވަތަ ފޮޓޯއަކަށް'),T('Bills read into a table automatically','ބިލްތައް އަމިއްލައަށް ތާވަލަށް ކިޔައިދޭ'),T('Input Tax Statement for MIRA','މީރާއަށް އިންޕުޓް ޓެކްސް ސްޓޭޓްމަންޓް'),T('Export to Excel','އެކްސެލްއަށް އެކްސްޕޯޓް')]})}).join('')}
+pb([{name:'Starter',credits:150,price_mvr:50},{name:'Pro',credits:400,price_mvr:100},{name:'Business',credits:1200,price_mvr:250}]);
+tx([{name:'DHEN OKAY',credits:250,price:150},{name:'SALHI',credits:500,price:250,highlight:true},{name:'ENME SALHI',credits:1100,price:500}]);
+get('photobot_packages?select=name,credits,price_mvr,sort&active=eq.true&order=sort').then(function(a){if(a.length)pb(a)}).catch(function(){});
+get('pricing_plans?select=name,credits,price,highlight,sort&active=eq.true&order=price').then(function(a){if(a.length)tx(a)}).catch(function(){});
+document.querySelectorAll('.psw button').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.p;document.querySelectorAll('.psw button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});document.getElementById('ppb').hidden=p!=='pb';document.getElementById('ptx').hidden=p!=='tx'})});
 if(sv==='dv')lang('dv');
 })();
 </script>
