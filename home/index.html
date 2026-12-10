@@ -160,6 +160,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--label);display:flex;flex-w
 .pnote i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--line2)}
 @media (min-width:860px){.pgrid{grid-template-columns:repeat(3,1fr)}.pc.hl{transform:translateY(-8px)}}
 html[lang="dv"] .pc ul,html[lang="dv"] .pc .ps{line-height:2}
+#ttglass{position:fixed;inset:0;z-index:100;background:var(--bg);transition:opacity .4s;cursor:pointer;overflow:hidden}
 @font-face{font-family:"A Ilham Uni";src:url(https://photo.threetimes.tech/fonts/a-ilham-uni.ttf) format("truetype");font-display:swap}
 html[lang="dv"] body{font-family:"A Ilham Uni",Roboto,"Noto Sans Thaana",system-ui,sans-serif;font-synthesis:none}
 html[lang="dv"] body *{letter-spacing:0!important}
@@ -171,8 +172,10 @@ html[dir="rtl"] .wa{right:auto;left:16px}
 html[dir="rtl"] details.vid summary::before{transform:scaleX(-1)}
 </style>
 <script>(function(){var v=null;try{v=localStorage.getItem('tt-theme')}catch(e){}document.documentElement.dataset.theme=v==='dark'?'dark':'light'})();</script>
+<script src="/site.js" defer></script>
 </head>
 <body>
+<script>(function(){try{if(sessionStorage.getItem('tt-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('tt-intro','1')}catch(e){return}var d=document.createElement('div');d.id='ttglass';d.setAttribute('aria-hidden','true');document.body.appendChild(d)})();</script>
 
 <header class="top"><div class="w">
 <a class="logo" href="#top" aria-label="3 TIMES home"><svg width="22" height="30" viewBox="488 206 304 410" aria-hidden="true"><path d="M541 285 V236 H738 L636 396" fill="none" stroke="#ec6726" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><path d="M517 462 A123 123 0 1 0 694 352" fill="none" stroke="#ec6726" stroke-width="48" stroke-linecap="round"/></svg><span>TIMES</span></a>

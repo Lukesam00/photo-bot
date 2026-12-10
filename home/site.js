@@ -1,188 +1,288 @@
-/* 3 TIMES homepage extras: Dhivehi font + language switch loader, free-trial button, before/after,
-   sample posters and statement, live prices, WhatsApp button, sample screens. */
-(function () {
-  var IMG = "https://photo.threetimes.tech/samples/";
-  var SB = "https://ndfwjqoxnxydndsmqndn.supabase.co/rest/v1/", KEY = "sb_publishable_yzWBS97wY7tY8SVhbfE-xQ_GCgO1XtY";
-  var root = document.documentElement;
+/* Glass logo reveal for threetimes.tech. Reveal engine adapted from the "liquid glass logo reveal" component on 21st.dev;
+   its shader and spring timeline are ported from zanwei/glass-icon-reveal (MIT): https://github.com/zanwei/glass-icon-reveal */
+(()=>{var q={tileSize:256,logoScale:.7,finalScale:.69,logoOffset:[0,0],iconPlate:!1,keepPlate:!1,originalColors:!1,opticalDepth:1.1,dispersion:1.7,colorBleed:1.25,doubleBevel:1,bevelWidth:.14,corner:4.8,cornerPull:2.1,cornerWidth:2.2,cornerFocus:.58,edgeSmear:2.85,stretch:0,tilt:.35,bulge:1,specular:1,halo:0,shadow:1,ripple:1,bounce:0,response:.42,startSize:.2,startZoom:2.6,glide:2.3,present:2.4,drift:.12,swell:.5,focus:1,sheen:1,lightTurn:.9,hold:1,background:"#e9e9eb",plateColor:"#ffffff",logoColor:"#0e1428"},z={light:q,dark:{...q,logoScale:.72,finalScale:1,iconPlate:!0,halo:1,shadow:0,ripple:.5,startZoom:1.6,drift:.05,opticalDepth:.75,bevelWidth:.22,dispersion:.9,colorBleed:.45,corner:5,cornerPull:1.4,edgeSmear:1.2,tilt:0,cornerWidth:1.2,cornerFocus:.4,background:"#000000",plateColor:"#05070b",logoColor:"#ffffff"}},u=1024,Z=.75;function J(t){return new Promise((e,a)=>{let o=new Image;t.startsWith("data:")||(o.crossOrigin="anonymous"),o.onload=()=>e(o),o.onerror=()=>a(new Error("GlassIconReveal: the logo could not be loaded")),o.src=t})}function ee(t){return t.trimStart().startsWith("<")}function te(t){let e=new DOMParser().parseFromString(t,"image/svg+xml").documentElement;if(!e||e.nodeName.toLowerCase()!=="svg")throw new Error("GlassIconReveal: the SVG could not be read");let a=parseFloat(e.getAttribute("width")||""),o=parseFloat(e.getAttribute("height")||""),r=(e.getAttribute("viewBox")||"").split(/[\s,]+/).map(Number);r.length===4&&r[2]>0&&r[3]>0&&([a,o]=[r[2],r[3]]),a>0&&o>0||(a=o=100);let n=u/Math.max(a,o);e.setAttribute("width",String(Math.round(a*n))),e.setAttribute("height",String(Math.round(o*n)));let c=new XMLSerializer().serializeToString(e).replace(/currentColor/g,"#ffffff");return"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(c)}var oe=t=>ee(t)?te(t):t;function ae(t,e,a){let o=document.createElement("canvas");o.width=o.height=u;let r=o.getContext("2d",{willReadFrequently:!0}),n=Math.min(u/e,u/a),c=(u-e*n)/2,l=(u-a*n)/2;r.drawImage(t,c,l,e*n,a*n);let s=r.getImageData(0,0,u,u).data,m=!0;for(let f=3;f<s.length;f+=388)if(s[f]<250){m=!1;break}let i=[s[0],s[1],s[2]],g=(f,x,v)=>Math.min(1,Math.max(0,(Math.hypot(f-i[0],x-i[1],v-i[2])/441-.08)/.2)),p=u,b=u,d=-1,w=-1;for(let f=0;f<u;f++)for(let x=0;x<u;x++){let v=(f*u+x)*4;(m?g(s[v],s[v+1],s[v+2])*255:s[v+3])>8&&(x<p&&(p=x),x>d&&(d=x),f<b&&(b=f),f>w&&(w=f))}if(d<0)throw new Error("GlassIconReveal: the logo is empty");let h=d-p+1,R=w-b+1,L=u*Z/Math.max(h,R),A=document.createElement("canvas");A.width=A.height=u;let y=A.getContext("2d",{willReadFrequently:!0});if(y.imageSmoothingQuality="high",y.drawImage(t,u/2-(p+h/2-c)*L,u/2-(b+R/2-l)*L,e*n*L,a*n*L),m){let f=y.getImageData(0,0,u,u),x=f.data;for(let v=0;v<x.length;v+=4)x[v+3]=Math.round(x[v+3]*g(x[v],x[v+1],x[v+2]));y.putImageData(f,0,0)}return A}function ne(t){let e=u*u,a=t.getContext("2d",{willReadFrequently:!0}).getImageData(0,0,u,u).data,o=1e20,r=new Float64Array(e),n=new Float64Array(e);for(let i=0;i<e;i++){let g=a[i*4+3]/255;if(g>=1)r[i]=0,n[i]=o;else if(g<=0)r[i]=o,n[i]=0;else{let p=.5-g;r[i]=p>0?p*p:0,n[i]=p<0?p*p:0}}let c=new Float64Array(u),l=new Float64Array(u+1),s=new Uint16Array(u);N(r,c,s,l,o),N(n,c,s,l,o);let m=new Float32Array(e);for(let i=0;i<e;i++)m[i]=(Math.sqrt(r[i])-Math.sqrt(n[i]))/u;return m}function N(t,e,a,o,r){for(let n=0;n<u;n++)H(t,n,u,e,a,o,r);for(let n=0;n<u;n++)H(t,n*u,1,e,a,o,r)}function H(t,e,a,o,r,n,c){r[0]=0,n[0]=-c,n[1]=c,o[0]=t[e];for(let l=1,s=0,m=0;l<u;l++){o[l]=t[e+l*a];let i=l*l;do{let g=r[s];m=(o[l]-o[g]+i-g*g)/(l-g)/2}while(m<=n[s]&&--s>-1);s++,r[s]=l,n[s]=m,n[s+1]=c}for(let l=0,s=0;l<u;l++){for(;n[s+1]<l;)s++;let m=r[s],i=l-m;t[e+l*a]=o[m]+i*i}}var G=new Map;function re(t){let e=G.get(t);return e||(e=J(oe(t)).then(a=>{let o=ae(a,a.naturalWidth||u,a.naturalHeight||u);return{canvas:o,sdf:ne(o)}}),G.set(t,e),e.catch(()=>G.delete(t))),e}var le=`#version 300 es
+in vec2 aPos;
+void main() { gl_Position = vec4(aPos, 0.0, 1.0); }`,se=`#version 300 es
+precision highp float;
+out vec4 outColor;
 
-  var st = document.createElement("style");
-  st.textContent = '@font-face{font-family:"A Ilham Uni";src:url(https://photo.threetimes.tech/fonts/a-ilham-uni.ttf) format("truetype");font-display:swap}' +
-    'html[lang="dv"] body>div{font-family:"A Ilham Uni",Poppins,"Noto Sans Thaana",system-ui,sans-serif!important;font-synthesis:none}' +
-    'html[lang="dv"] .pts li{font-size:16px}' +
-    '.x-wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,32px)}' +
-    '.x-lab{font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--label)}' +
-    '.x-note{font-size:13px;font-weight:400;color:var(--muted);margin:0}' +
-    '.x-free{display:block;font-size:13.5px;font-weight:400;color:var(--muted);margin-top:14px}' +
-    '' +
-    '.x-ba{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(12px,3vw,32px);align-items:center;max-width:720px;margin:0 auto}' +
-    '.x-ba figure{margin:0;display:flex;flex-direction:column;gap:10px}' +
-    '.x-ba img{width:100%;display:block;border-radius:14px;border:1px solid var(--line2);aspect-ratio:4/5;object-fit:cover;background:var(--soft)}' +
-    '.x-ba figcaption{font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--label);text-align:center}' +
-    '.x-arrow{width:44px;height:44px;border-radius:50%;background:var(--plum);color:var(--on-plum);display:grid;place-items:center;font-size:20px}' +
-    'html[dir="rtl"] .x-arrow{transform:scaleX(-1)}' +
-    '.x-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}' +
-    '.x-row img{flex:0 0 46%;max-width:210px;border-radius:12px;border:1px solid var(--line2);scroll-snap-align:start;aspect-ratio:4/5;object-fit:cover;background:var(--soft)}' +
-    '.x-tbl{width:100%;border-collapse:collapse;font-size:13px;font-weight:400;color:var(--muted);border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--bg)}' +
-    '.x-tbl th{font-weight:500;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--label);background:var(--soft)}' +
-    '.x-tbl th,.x-tbl td{padding:9px 10px;text-align:start;border-bottom:1px solid var(--line)}' +
-    '.x-tbl td:nth-child(n+2),.x-tbl th:nth-child(n+2){text-align:end;white-space:nowrap}' +
-    '.x-tbl tfoot td{font-weight:500;color:var(--ink);border-bottom:0}' +
-    '.x-tblbox{border-radius:12px;overflow:hidden;border:1px solid var(--line2)}.x-tblbox .x-tbl{border:0}' +
-    '.x-price{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 64px}' +
-    '.x-price h3{margin:0 0 6px;font-weight:500;font-size:20px;color:var(--ink)}' +
-    '.x-plan{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid var(--line2);font-size:15px}' +
-    '.x-plan:last-of-type{border-bottom:1px solid var(--line2)}' +
-    '.x-plan .n{font-weight:500;color:var(--ink)}.x-plan .c{font-weight:400;color:var(--muted);font-size:14px;display:block;margin-top:2px}' +
-    '.x-plan .p{font-weight:500;color:var(--plum);white-space:nowrap}' +
-    '.x-plan.hl .n::after{content:"★";color:var(--plum);margin:0 6px;font-size:12px}' +
-    '.x-wa{position:fixed;right:16px;bottom:16px;z-index:50;width:48px;height:48px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.16);transition:transform .15s}' +
-    '.x-wa:hover{transform:scale(1.06)}html[dir="rtl"] .x-wa{right:auto;left:18px}' +
-    '.x-more{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}' +
-    '.x-more summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:15px;font-weight:500;color:var(--ink)}' +
-    '.x-more summary::-webkit-details-marker{display:none}' +
-    '.x-more summary::after{content:"+";font-weight:300;font-size:22px;line-height:1;color:var(--plum);transition:transform .2s}' +
-    '.x-more[open] summary::after{transform:rotate(45deg)}' +
-    '.x-more .in{display:flex;flex-direction:column;gap:18px;padding:4px 0 22px}' +
-    '.x-more .howl{margin:0}' +
-    '.x-row{scrollbar-width:none}.x-row::-webkit-scrollbar{display:none}' +
-    '#top{padding-bottom:clamp(40px,6vw,72px)!important}' +
-    '#products article{gap:20px!important;padding:44px 0!important}' +
-    '.x-mock{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--bg);font-size:12px;color:var(--muted)}' +
-    '.x-mock .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:var(--soft);border-bottom:1px solid var(--line)}' +
-    '.x-mock .bar i{width:8px;height:8px;border-radius:50%;background:var(--line2)}' +
-    '.x-mock .bar span{margin-inline-start:8px;font-weight:500;color:var(--ink);font-size:12px}' +
-    '.x-mock .body{padding:12px;display:grid;gap:8px}' +
-    '.x-mock .r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:9px}' +
-    '.x-mock .tag{font-size:10.5px;font-weight:500;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--plum);white-space:nowrap}' +
-    '.x-mock .tag.o{background:var(--plum);color:var(--on-plum)}' +
-    '.x-mock .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}' +
-    '.x-mock .it{border:1px solid var(--line);border-radius:9px;padding:8px;display:grid;gap:6px}' +
-    '.x-mock .ph{aspect-ratio:1;border-radius:6px;background:var(--soft)}' +
-    '.x-mock .it b{font-weight:500;color:var(--ink);font-size:11.5px}' +
-    '.x-mock .btn{background:var(--plum);color:var(--on-plum);text-align:center;border-radius:999px;padding:8px;font-weight:500}';
-  document.head.appendChild(st);
+uniform vec2 uCenter;      // device px, GL coords
+uniform float uTile;       // tile size, device px
+uniform sampler2D uSdf;    // signed distance, texture units, + outside
+uniform sampler2D uCol;    // premultiplied colour, mipmapped
+uniform float uTexSize;
+uniform float uBoxFrac;
 
-  /* ---- two-language text helper ---- */
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function T(en, dv, tag, cls) { return "<" + (tag || "span") + (cls ? ' class="' + cls + '"' : "") + ' data-en="' + esc(en) + '" data-dv="' + esc(dv) + '">' + esc(en) + "</" + (tag || "span") + ">"; }
-  function paint() {
-    var dv = root.lang === "dv";
-    document.querySelectorAll("[data-en]").forEach(function (e) { var t = e.getAttribute(dv ? "data-dv" : "data-en"); if (e.textContent !== t) e.textContent = t; });
-    document.querySelectorAll("[data-al-en]").forEach(function (e) { e.setAttribute("aria-label", e.getAttribute(dv ? "data-al-dv" : "data-al-en")); });
+uniform float uPlateScale; // plate size relative to the tile
+uniform float uShapeN;     // superellipse exponent: 2 = circle
+uniform float uCornerN;    // final exponent, used by the ghost
+uniform float uOptics;     // 1 = full refraction, 0 = flat
+uniform float uPlateAlpha; // 1 = glass shown, 0 = bare logo
+uniform float uLogoHalf;   // logo half size in plate units (zoom included)
+uniform vec2 uLogoOff;     // logo centre, plate units
+uniform float uBold;       // stroke swell, in logo half-size units
+uniform float uBlur;       // edge softness, plate units
+uniform float uFrost;      // milky lift inside a young bubble
+uniform float uDome;       // lens bulge height
+uniform float uDrop;       // 1 while the glass is a round droplet, 0 once it has spread into the tile
+uniform float uPinch;      // the face's stretch toward its corners, at the rim
+uniform float uTilt;       // extra stretch of the rising diagonal's corners (0\u20131)
+uniform float uRim;
+uniform float uHalo;
+uniform float uShadow;
+uniform float uGhost;
+uniform float uRipR;       // ripple radius, plate sizes
+uniform float uRipA;
+uniform float uBare;       // 1 once the logo may show without glass (the ending)
+uniform float uReach;      // the rim band's full width, plate units
+uniform float uCornerPull; // how much harder the corners pull than the sides
+uniform float uStreak;     // how far a corner smears content along the rim, in band widths
+uniform float uWiden;      // how much wider the folding band grows toward the corners
+uniform float uSlab;       // how far the slab stands above the logo, plate units
+uniform float uEtaSpread;  // index spread across the spectrum (red highest)
+uniform float uFocus;      // how far in along the diagonal a corner focuses, plate units
+uniform float uFocusK;     // how quickly the view slides back from the focus across the band
+uniform float uFocusSplit; // how much further in red meets than violet, plate units
+uniform float uRimLine;    // how far across the band the sight line takes to turn in to the focus
+uniform float uCornerOn;   // 0 while the glass is round, 1 once it has spread into the tile
+uniform float uDissolve;   // 0 \u2192 1 as the glass lets go of the logo
+uniform float uGlow;       // colour bleed in the rim, plate units on screen
+uniform float uFaceDisp;   // lateral colour across the face
+uniform float uVivid;      // chroma lift of the dispersed light
+
+uniform float uDisp;
+uniform float uDouble;
+uniform float uBevelW;
+uniform float uSpec;
+uniform float uIconPlate;
+uniform float uUseColor;
+uniform float uLightScene; // 1 = light backdrop, 0 = dark
+uniform float uLightGlass; // the same for what the glass sits on (the plate, when there is one)
+uniform float uKeep;       // 1 = the glass settles into a flat plate instead of letting go of it
+uniform float uSheen;      // strength of the light band crossing the face
+uniform float uSweep;      // where that band is, plate sizes along its diagonal
+uniform float uLightAng;   // how far the rim light has turned, radians
+
+uniform vec3 uBg;
+uniform vec3 uPlateCol;
+uniform vec3 uLogoCol;
+
+float px; // one device pixel in plate units
+
+vec2 rot(vec2 v, float a) { float c = cos(a), s = sin(a); return vec2(c * v.x - s * v.y, s * v.x + c * v.y); }
+
+// aa: footprint of one screen pixel at q, plate units.
+vec4 logoAt(vec2 q, float blur, float aa) {
+  float L = uLogoHalf;
+  float k = 0.5 * uBoxFrac / L;
+  vec2 uv = vec2(0.5 + (q.x - uLogoOff.x) * k, 0.5 - (q.y - uLogoOff.y) * k);
+  float d = texture(uSdf, uv).r / k;
+  float w = 0.75 * aa + blur;
+  float a = 1.0 - smoothstep(-w, w, d - uBold * L);
+  vec3 c = uLogoCol;
+  if (uUseColor > 0.5) {
+    float lod = log2(max(1.0, w * k * uTexSize));
+    vec4 c0 = textureLod(uCol, uv, lod);
+    vec4 c1 = textureLod(uCol, uv, lod + 3.0);
+    vec4 c2 = textureLod(uCol, uv, 7.0);
+    c = c2.rgb / max(c2.a, 1e-4);
+    c = mix(c, c1.rgb / max(c1.a, 1e-4), smoothstep(0.0, 0.06, c1.a));
+    c = mix(c, c0.rgb / max(c0.a, 1e-4), smoothstep(0.02, 0.3, c0.a));
   }
-  function el(html) { var d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild; }
-  function art(title) {
-    var hs = document.querySelectorAll("#products article h3");
-    for (var i = 0; i < hs.length; i++) if (hs[i].textContent.trim() === title) return hs[i].parentNode;
-    return null;
+  return vec4(c, a);
+}
+
+// Superellipse field. Returns signed distance (plate units, \u2212 inside); g = 1 on the rim.
+float shape(vec2 p, float scale, float n, out vec2 nOut, out float g, out vec2 dg) {
+  vec2 pp = p / scale;
+  vec2 a = max(abs(pp), vec2(1e-6));
+  g = pow(pow(a.x, n) + pow(a.y, n), 1.0 / n);
+  dg = sign(pp) * pow(a, vec2(n - 1.0)) * pow(max(g, 1e-6), 1.0 - n);
+  float dgl = max(length(dg), 1e-6);
+  nOut = dg / dgl;
+  return (g - 1.0) / dgl * scale;
+}
+
+// Curvature radius (plate units) of the shape's contour through p.
+float contourRadius(vec2 p, float scale, float n) {
+  vec2 a = max(abs(p / scale), vec2(1e-4));
+  vec2 a1 = pow(a, vec2(n - 1.0));
+  vec2 a2 = pow(a, vec2(n - 2.0));
+  float k = (n - 1.0) * (a2.x * a1.y * a1.y + a2.y * a1.x * a1.x) / pow(max(dot(a1, a1), 1e-30), 1.5);
+  return scale / max(k, 1e-3);
+}
+
+// Where the glass at x = s / bwF across its rounded edge looks: a slab uSlab above the logo with a
+// quarter-round edge of radius bwF. A straight-down sight line bends inward by Snell's law, so the
+// outer rim looks deepest and the view eases back to the face across the edge.
+vec2 refractSample(float x, float bwF, float eta, float R, vec2 dirOut, vec2 p, float dome, float offMul) {
+  float u = clamp(1.0 - x, 0.0, 0.995);
+  float th = asin(u), thr = asin(u / eta);
+  float z = uSlab + bwF * sqrt(1.0 - u * u);
+  float off = offMul * z * tan(th - thr);
+  off = off / (1.0 + off / (6.0 * R));
+  return p - (dirOut * off + p * dome) * uOptics;
+}
+
+float gauss(float x, float c, float w) { float d = (x - c) / w; return exp(-0.5 * d * d); }
+float band(float x, float a, float b, float w) { return smoothstep(a - w, a, x) * (1.0 - smoothstep(b, b + w, x)); }
+
+// Visible spectrum, red (0) to violet (1).
+float bump(float x, float c, float w) { float d = (x - c) / w; return exp(-0.5 * d * d); }
+vec3 spectrum(float x) {
+  return vec3(bump(x, 0.34, 0.2) + 0.08 * bump(x, 0.93, 0.05), bump(x, 0.58, 0.1), bump(x, 0.8, 0.11));
+}
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+void main() {
+  px = 2.0 / uTile;
+  vec2 p = (gl_FragCoord.xy - uCenter) * px;
+
+  vec4 lg = logoAt(p, uBlur, px);
+  vec3 plain = mix(uBg, lg.rgb, lg.a * uBare);
+
+  vec2 nOut, dg; float g;
+  float sd = shape(p, uPlateScale, uShapeN, nOut, g, dg);
+  float s = -sd;
+  float bw = max(uBevelW, 0.004) * uPlateScale;
+  float x = clamp(s / bw, 0.0, 1.0);
+  float R = contourRadius(p, uPlateScale, uShapeN);
+  vec2 pq = p * p;
+  float diag = 4.0 * pq.x * pq.y / max((pq.x + pq.y) * (pq.x + pq.y), 1e-6);
+  float tilt = mix(1.0 - uTilt, 1.0, smoothstep(-0.02, 0.02, p.x * p.y));
+  float pinchPart = uPinch * min(g * g, 1.0) * diag * diag * tilt;
+  float dome = uDome * (1.0 - min(g * g, 1.0)) + pinchPart;
+  vec2 dirOut = normalize(mix(nOut, p / max(length(p), 1e-4), 0.2));
+  // Rounded corners curve both ways, so they draw content in from deeper than the sides.
+  float cornerness = max(smoothstep(0.1, 0.9, 4.0 * nOut.x * nOut.x * nOut.y * nOut.y), smoothstep(0.15, 0.75, diag));
+  float offMul = 1.0 + 0.4 * max(uCornerPull - 1.0, 0.0) * tilt * cornerness * uCornerOn;
+  // Around a corner every sight line meets at one focus a little way in along the diagonal.
+  vec2 focus = sign(p) * (pow(0.5, 1.0 / uShapeN) - uFocus * 0.70710678) * uPlateScale;
+  float focusW = tilt * cornerness * uOptics * uCornerOn;
+  float bwF = max(uReach, 0.004) * (1.0 + uWiden * tilt * cornerness * uCornerOn);
+  float xf = clamp(s / bwF, 0.0, 1.0);
+  // Footprint of one pixel after refraction, measured in uniform control flow.
+  vec2 qc = refractSample(xf, bwF, 1.5, R, dirOut, p, dome, offMul);
+  float foot = max(max(length(dFdx(qc)), length(dFdy(qc))), 0.25 * px);
+
+  // Backdrop: anticipation ghost, ripple, soft lift shadow and glow.
+  vec3 bg = uBg;
+  vec3 lift = mix(uBg + vec3(0.06), mix(uBg, vec3(1.0), 0.55), uLightScene);
+  if (uGhost > 0.001) {
+    vec2 gn, gdg; float gg;
+    float gsd = shape(p, 1.0, uCornerN, gn, gg, gdg);
+    bg = mix(bg, lift, uGhost * 0.12 * (1.0 - smoothstep(-0.16, 0.14, gsd)));
+    bg *= 1.0 - uGhost * 0.03 * uLightScene * exp(-max(gsd, 0.0) / 0.12) * step(0.0, gsd);
   }
-  var arts = { tax: art("Input Tax Capture"), bot: art("Photo Bot"), council: art("Council portals"), shop: art("Shop websites") };
-
-  /* 1 · free-trial button in the hero */
-  try {
-    var row = document.querySelector("#top a[href='#products']");
-    if (row) {
-      var box = row.parentNode;
-      var cta = el('<a href="https://photo.threetimes.tech" target="_blank" rel="noopener" style="text-decoration:none;background:var(--plum);color:var(--on-plum);padding:17px 30px;border-radius:999px;font-weight:500;font-size:15px;letter-spacing:.02em">' + T("Try Photo Bot free", "ފޮޓޯ ބޮޓް ހިލޭ ބައްލަވާ") + "</a>");
-      row.style.background = "transparent"; row.style.color = "var(--plum)"; row.style.border = "1px solid var(--plum)"; row.style.padding = "16px 26px";
-      box.insertBefore(cta, row);
-      var book = box.querySelector("a[href='#contact']"); if (book) book.remove();
-      box.parentNode.appendChild(el('<span class="x-free" style="margin-top:-12px">' + T("5 free credits to start. No card needed.", "ފެށުމަށް 5 ކްރެޑިޓް ހިލޭ. ކާޑެއް ބޭނުމެއް ނުވޭ.") + "</span>"));
-    }
-  } catch (e) {}
-
-  /* 2 · before / after, right under the hero */
-  try {
-    var top = document.getElementById("top");
-    var ba = el('<section class="x-wrap" style="padding-bottom:clamp(56px,8vw,96px)"><div class="x-ba">' +
-      '<figure><img src="' + IMG + 'before.jpg" alt="" loading="lazy" style="aspect-ratio:4/5">' + T("Your photo", "ތިޔަ ފޮޓޯ", "figcaption") + "</figure>" +
-      '<span class="x-arrow" aria-hidden="true">→</span>' +
-      '<figure><img src="' + IMG + 'p1.jpg" alt="" loading="lazy">' + T("Ready poster, in seconds", "ސިކުންތުކޮޅެއްގައި ތައްޔާރު ޕޯސްޓަރު", "figcaption") + "</figure>" +
-      "</div></section>");
-    top.parentNode.insertBefore(ba, top.nextSibling);
-  } catch (e) {}
-
-  /* tidy: fold the long details and the video into one "How it works" row */
-  try {
-    [arts.tax, arts.bot].forEach(function (a) {
-      if (!a) return;
-      var d = el('<details class="x-more"><summary>' + T("How it works", "މަސައްކަތް ކުރާ ގޮތް") + '</summary><div class="in"></div></details>');
-      var inn = d.querySelector(".in");
-      [a.querySelector(".pts"), a.querySelector(".howl"), a.querySelector("video.how")].forEach(function (n) { if (n) inn.appendChild(n); });
-      a.insertBefore(d, a.lastElementChild);
-    });
-  } catch (e) {}
-
-  /* 3 · sample posters and a sample statement */
-  try {
-    if (arts.bot) {
-      var imgs = ""; for (var i = 1; i <= 6; i++) imgs += '<img src="' + IMG + "p" + i + '.jpg" alt="" loading="lazy">';
-      var g = el('<div style="display:flex;flex-direction:column;gap:10px">' + T("Made with Photo Bot · samples", "ފޮޓޯ ބޮޓުން ހަދާފައި · ނަމޫނާ", "p", "howl") + '<div class="x-row" style="margin-top:8px" dir="ltr">' + imgs + "</div></div>");
-      arts.bot.insertBefore(g, arts.bot.lastElementChild);
-    }
-    if (arts.tax) {
-      var rows = [["Supplier A", "INV-1041", "1,250.00", "100.00"], ["Supplier B", "INV-2217", "3,400.00", "272.00"], ["Supplier C", "INV-0389", "860.00", "68.80"]];
-      var body = rows.map(function (r) { return "<tr><td>" + r[0] + "<br><bdi dir=\"ltr\" style=\"font-size:11.5px;color:var(--label)\">" + r[1] + "</bdi></td><td><bdi dir=\"ltr\">" + r[2] + "</bdi></td><td><bdi dir=\"ltr\">" + r[3] + "</bdi></td></tr>"; }).join("");
-      var t = el('<div style="display:flex;flex-direction:column;gap:10px">' + T("Input Tax Statement · sample", "އިންޕުޓް ޓެކްސް ސްޓޭޓްމަންޓް · ނަމޫނާ", "p", "howl") +
-        '<div class="x-tblbox" style="margin-top:8px"><table class="x-tbl"><thead><tr>' + T("Supplier", "ސަޕްލަޔަރ", "th") + T("Amount", "އަދަދު", "th") + T("GST 8%", "ޖީއެސްޓީ 8%", "th") + "</tr></thead><tbody>" + body +
-        "</tbody><tfoot><tr>" + T("Total input tax", "ޖުމްލަ އިންޕުޓް ޓެކްސް", "td") + '<td><bdi dir="ltr">5,510.00</bdi></td><td><bdi dir="ltr">MVR 440.80</bdi></td></tr></tfoot></table></div></div>');
-      arts.tax.insertBefore(t, arts.tax.lastElementChild);
-    }
-  } catch (e) {}
-
-  /* 7 · sample screens for the two services without an app link */
-  try {
-    if (arts.council) {
-      var m1 = el('<div style="display:flex;flex-direction:column;gap:10px">' + T("Sample screen", "ނަމޫނާ ސްކްރީން", "p", "howl") +
-        '<div class="x-mock" style="margin-top:8px"><div class="bar"><i></i><i></i><i></i>' + T("Council portal · Requests", "ކައުންސިލް ޕޯޓަލް · ރިކުއެސްޓްތައް") + '</div><div class="body">' +
-        '<div class="r">' + T("Land registry letter", "ބިމުގެ ރަޖިސްޓްރީ ސިޓީ") + T("New", "އައު", "span", "tag o") + "</div>" +
-        '<div class="r">' + T("Waste collection request", "ކުނި ނެގުމުގެ ރިކުއެސްޓް") + T("In progress", "ކުރިއަށްދަނީ", "span", "tag") + "</div>" +
-        '<div class="r">' + T("Public notice: harbour works", "އާންމު އިއުލާން: ބަނދަރުގެ މަސައްކަތް") + T("Published", "ޝާއިއުކޮށްފި", "span", "tag") + "</div>" +
-        "</div></div></div>");
-      arts.council.insertBefore(m1, arts.council.lastElementChild);
-    }
-    if (arts.shop) {
-      var item = function (en, dv, p) { return '<div class="it"><div class="ph"></div>' + T(en, dv, "b") + '<bdi dir="ltr">MVR ' + p + "</bdi></div>"; };
-      var m2 = el('<div style="display:flex;flex-direction:column;gap:10px">' + T("Sample screen", "ނަމޫނާ ސްކްރީން", "p", "howl") +
-        '<div class="x-mock" style="margin-top:8px"><div class="bar"><i></i><i></i><i></i><span><bdi dir="ltr">yourshop.mv</bdi></span></div><div class="body">' +
-        '<div class="grid">' + item("Perfume", "ސެންޓް", "350") + item("Gift bag", "ހަދިޔާ ދަބަސް", "120") + item("Honey", "މާމުއި", "180") + "</div>" +
-        '<div class="btn">' + T("Order · sent to your phone", "އޯޑަރު · ތިޔަ ފޯނަށް ފޮނުވޭ") + "</div>" +
-        "</div></div></div>");
-      arts.shop.insertBefore(m2, arts.shop.lastElementChild);
-    }
-  } catch (e) {}
-
-  /* 5 · floating WhatsApp button */
-  try {
-    document.body.appendChild(el('<a class="x-wa" href="https://wa.me/9609936052" target="_blank" rel="noopener" data-al-en="Chat on WhatsApp" data-al-dv="ވަޓްސްއެޕުން ވާހަކަ ދައްކަވާ" aria-label="Chat on WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.3 15.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3.2 4.1c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.1 2.9c.1.2 2 3.1 4.9 4.2 2.4.9 2.9.7 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.5-.4-.5-.6-.5z"/></svg></a>'));
-  } catch (e) {}
-
-  /* 4 · live prices, read from the two apps */
-  function get(path) { return fetch(SB + path, { headers: { apikey: KEY } }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
-  function num(n) { return Number(n).toLocaleString("en-US"); }
-  function plan(name, credits, price, unitEn, unitDv, hl, note) {
-    return '<div class="x-plan' + (hl ? " hl" : "") + '"><span><span class="n">' + esc(name) + '</span><span class="c"><bdi dir="ltr">' + num(credits) + "</bdi> " + T(unitEn, unitDv) + (note ? " · " + esc(note) : "") + '</span></span><span class="p"><bdi dir="ltr">MVR ' + num(price) + "</bdi></span></div>";
+  float outside = max(sd, 0.0);
+  if (uRipA > 0.001) {
+    float d0 = (uRipR - 1.0) * uPlateScale;
+    float rx = (sd - d0) / 0.022;
+    float ring = exp(-rx * rx);
+    bg += uRipA * ring * (0.04 * (0.55 + 0.45 * dot(nOut, normalize(vec2(-0.5, 0.8))))) * mix(0.5, 1.0, uLightScene);
+    bg -= uRipA * 0.016 * uLightScene * exp(-(rx - 1.6) * (rx - 1.6));
   }
-  Promise.all([get("photobot_packages?select=name,credits,price_mvr,sort&active=eq.true&order=sort"), get("pricing_plans?select=name,credits,price,note,highlight,sort&active=eq.true&order=sort")]).then(function (res) {
-    var pb = res[0] || [], tx = res[1] || []; if (!pb.length && !tx.length) return;
-    var h = '<section id="pricing" class="x-wrap" style="padding-top:clamp(8px,2vw,24px);padding-bottom:clamp(64px,9vw,104px)">' +
-      '<div style="display:flex;flex-direction:column;gap:14px;margin-bottom:40px">' + T("Pricing", "އަގުތައް", "span", "x-lab") +
-      T("Pay only for what you use", "ބޭނުންކުރާ ވަރަށް އެކަނި ފައިސާ", "h2") + "</div><div class=\"x-price\">";
-    if (pb.length) h += "<div>" + T("Photo Bot", "ފޮޓޯ ބޮޓް", "h3") + T("One credit makes one poster. First 5 are free.", "އެއް ކްރެޑިޓުން އެއް ޕޯސްޓަރު. ފުރަތަމަ 5 ހިލޭ.", "p", "x-note") + '<div style="margin-top:18px">' +
-      pb.map(function (p) { return plan(p.name, p.credits, p.price_mvr, "posters", "ޕޯސްޓަރު"); }).join("") +
-      '</div><a href="https://photo.threetimes.tech" target="_blank" rel="noopener" style="display:inline-block;padding:16px 0;text-decoration:none;font-size:15px;font-weight:500;color:var(--plum)">' + T("Try Photo Bot free", "ފޮޓޯ ބޮޓް ހިލޭ ބައްލަވާ") + ' <span aria-hidden="true">→</span></a></div>';
-    if (tx.length) h += "<div>" + T("Input Tax Capture", "އިންޕުޓް ޓެކްސް ކެޕްޗަރ", "h3") + T("Credits are used as your bills are read.", "ބިލްތައް ކިޔާ ވަރަކަށް ކްރެޑިޓް ބޭނުންވޭ.", "p", "x-note") + '<div style="margin-top:18px">' +
-      tx.map(function (p) { return plan(p.name, p.credits, p.price, "credits", "ކްރެޑިޓް", p.highlight, p.note); }).join("") +
-      '</div><a href="https://tax.threetimes.tech" target="_blank" rel="noopener" style="display:inline-block;padding:16px 0;text-decoration:none;font-size:15px;font-weight:500;color:var(--plum)">' + T("Open the app", "އެޕް ހުޅުވާ") + ' <span aria-hidden="true">→</span></a></div>';
-    h += "</div></section>";
-    var s = el(h), h2 = s.querySelector("h2");
-    h2.style.cssText = "margin:0;font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.2;letter-spacing:-.02em;color:var(--ink)";
-    var ap = document.getElementById("approach"); ap.parentNode.insertBefore(s, ap);
-    paint();
-  }).catch(function () {});
+  float shadowFall = max(sd, 0.0) / (0.9 * uPlateScale);
+  bg *= 1.0 - uShadow * 0.03 * exp(-shadowFall * shadowFall) * step(0.0, sd);
+  vec3 haloCol = mix(vec3(0.62, 0.69, 0.80), vec3(1.0), uLightScene);
+  bg = mix(bg, haloCol, clamp(uHalo * (0.30 * exp(-outside / (0.025 * uPlateScale)) + 0.07 * exp(-outside / (0.12 * uPlateScale))), 0.0, 1.0) * step(0.0, sd));
 
-  paint();
-  new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ["lang"] });
+  vec3 col = bg;
+  float soft = px + uBlur * 0.8 + 0.06 * uDissolve * (1.0 - uKeep) * uPlateScale;
+  if (sd < soft) {
+    // Lighting surface: a superellipse quarter, flat toward the face and steep at the rim.
+    float y1 = 1.0 - x;
+    const float K = 2.6;
+    float base1 = max(1.0 - pow(y1, K), 1e-4);
+    float db = min(pow(y1, K - 1.0) * pow(base1, 1.0 / K - 1.0), 25.0);
+    // A second, lower step just inside the first draws the faint inner line.
+    float s1 = bw * 0.62;
+    float w2 = bw * 0.22;
+    float t2 = clamp((s - s1) / w2, -1.0, 1.0);
+    float dh2 = uDouble * bw * 0.16;
+    float dd = dh2 * 0.5 * cos(t2 * 1.5707963) * 1.5707963 / w2 * step(abs(t2), 0.999);
+    vec2 gDome = -uDome * 2.0 * g * dg * step(g, 1.0);
+    vec2 grad = -(db + dd) * nOut + gDome;
 
-  var sc = document.createElement("script"); sc.src = "/site-dv.js"; sc.async = false; document.head.appendChild(sc);
-})();
+    vec3 back = mix(uBg, uPlateCol, uIconPlate);
+    vec3 liftG = mix(back + vec3(0.06), mix(back, vec3(1.0), 0.55), uLightGlass);
+    float rblur = uBlur + 0.05 * length(qc - p) + min(uGlow * uOptics * (1.0 - xf) * foot / px, 0.04);
+
+    // Each wavelength refracts by its own index, so everything the edge draws in fans into colour
+    // while the face stays crisp. Around a corner the samples also smear along the rim.
+    float cornerW = smoothstep(0.1, 0.9, 4.0 * nOut.x * nOut.x * nOut.y * nOut.y);
+    float streak = 0.35 * uStreak * bw * mix(0.15, 1.0, cornerW) * pow(1.0 - xf, 1.5) * uOptics;
+    vec2 tangent = vec2(-nOut.y, nOut.x);
+    vec3 acc = vec3(0.0), wsum = vec3(0.0);
+    for (int i = 0; i < 20; i++) {
+      float lam = (float(i) + 0.5) / 20.0;
+      float c = uDisp * (1.0 - 2.0 * lam);
+      vec2 along = tangent * (streak * 2.0 * (fract(float(i) * 0.618034 + 0.31) - 0.5));
+      float cf = uDisp * (1.0 - 2.0 * lam) * (lam > 0.5 ? 1.0 : 0.5);
+      vec2 sp = refractSample(xf, bwF, 1.5 + uEtaSpread * c, R, dirOut, p + along,
+                              dome + pinchPart * 0.3 * c, offMul);
+      vec2 focusL = focus - sign(p) * (0.70710678 * uFocusSplit * c * uPlateScale);
+      float wFocus = pow(1.0 - xf, uFocusK) * smoothstep(0.0, uRimLine * (1.0 + 0.6 * c), xf);
+      sp = mix(sp, mix(p + along, focusL, wFocus), focusW);
+      float faceOnly = smoothstep(0.7, 1.0, xf) * uOptics;
+      sp *= 1.0 + uFaceDisp * cf * faceOnly;
+      vec4 l = logoAt(sp, rblur + 0.12 * streak + uFaceDisp * 0.5 * max(c, 0.0) * faceOnly, foot);
+      vec3 w = spectrum(lam);
+      acc += mix(back, l.rgb, l.a) * w;
+      wsum += w;
+    }
+    vec3 trans = acc / wsum;
+    float tl = dot(trans, vec3(0.2126, 0.7152, 0.0722));
+    trans = clamp(tl + (trans - tl) * (1.0 + uVivid * uOptics), 0.0, 1.0);
+    // A young droplet is milky; the haze only ever lightens.
+    float hazeLum = dot(trans, vec3(0.2126, 0.7152, 0.0722));
+    float hazeGate = mix(1.0 - smoothstep(0.25, 0.75, hazeLum), smoothstep(0.25, 0.75, hazeLum), uLightGlass);
+    trans = mix(trans, liftG, uFrost * 0.45 * hazeGate);
+
+    float glassAmt = pow(1.0 - uDissolve, 1.5);
+    float lit = uSpec * glassAmt;
+    vec3 rimCol = mix(vec3(0.80, 0.87, 0.97), vec3(1.0), uLightGlass);
+
+    // Light backdrop: the thick edge glows softly white over a clear face, with a hairline that is
+    // bright along the top and right and a thin dark silhouette down the left and bottom.
+    float sc = uPlateScale;
+    float tLum = dot(trans, vec3(0.2126, 0.7152, 0.0722));
+    float lightOnly = smoothstep(0.35, 0.85, tLum);
+    float hw = smoothstep(-0.85, 0.5, dot(nOut, rot(vec2(0.5, 0.866), uLightAng)));
+    float tileBand = band(s, 0.016 * sc, 0.075 * sc, 0.022 * sc);
+    float dropBand = (1.0 - smoothstep(0.06 * sc, 0.13 * sc, s)) * smoothstep(0.0, 0.004 * sc, s);
+    float glow = mix(0.32 * tileBand, 0.75 * dropBand, uDrop) * lightOnly;
+    float edgeLine = gauss(s, 0.005 * sc, 0.0045 * sc);
+    float lip = gauss(s, 0.15 * sc, 0.007 * sc) * uDouble * (1.0 - uDrop);
+    vec3 lightGlass = mix(trans, vec3(1.0), glow * glassAmt);
+    lightGlass += (0.075 * hw * edgeLine + 0.06 * (0.4 + 0.6 * hw) * lip) * lit;
+    lightGlass *= 1.0 - 0.05 * (1.0 - hw) * edgeLine * glassAmt * (1.0 - uDrop);
+    lightGlass = mix(lightGlass, vec3(1.0), 0.55 * uDrop * glassAmt * edgeLine);
+
+    // Dark backdrop: a cool rim light that grows toward the steep edge, and a small key highlight.
+    vec3 Nl = normalize(vec3(-grad, 1.0));
+    float edge = 1.0 - Nl.z;
+    vec2 ldir = rot(normalize(vec2(-0.62, 0.78)), uLightAng);
+    float side = dot(nOut, ldir);
+    float fres = pow(edge, 1.5);
+    vec3 rim = rimCol * fres * (0.35 + 0.65 * max(side, -side * 0.8)) * uRim * 0.65;
+    vec3 Hv = normalize(normalize(vec3(-0.45, 0.6, 0.66)) + vec3(0.0, 0.0, 1.0));
+    float spc = pow(max(dot(Nl, Hv), 0.0), 140.0) * 0.8 * smoothstep(0.0, 0.25, y1);
+    vec3 darkGlass = trans * (1.0 - 0.25 * fres) + (rim + vec3(spc)) * lit;
+    darkGlass = mix(darkGlass, rimCol, uDrop * 0.4 * uSpec * (1.0 - smoothstep(0.0, 0.1 * uPlateScale, s)));
+    vec3 glass = mix(darkGlass, lightGlass, uLightGlass);
+
+    // While the glass holds the logo a soft band of light crosses the face, brightest near the rim.
+    float sweepD = dot(p / uPlateScale, normalize(vec2(0.8, 0.6))) - uSweep;
+    float sheen = uSheen * glassAmt * exp(-sweepD * sweepD / 0.03) * (0.55 + 0.45 * (1.0 - x));
+    glass = mix(glass, vec3(1.0), sheen * mix(0.22, 0.42, uLightGlass));
+
+    float cov = clamp(0.5 - sd / soft, 0.0, 1.0);
+    col = mix(bg, glass, cov);
+  }
+
+  vec3 outc = mix(plain, col, uPlateAlpha);
+  outc += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
+  outColor = vec4(outc, 1.0);
+}`;function X(t){let e=t.getContext("webgl2",{antialias:!1,premultipliedAlpha:!1});if(!e)return null;let a=(d,w)=>{let h=e.createShader(d);if(e.shaderSource(h,w),e.compileShader(h),!e.getShaderParameter(h,e.COMPILE_STATUS))throw new Error(e.getShaderInfoLog(h)||"shader");return h},o=e.createProgram();if(e.attachShader(o,a(e.VERTEX_SHADER,le)),e.attachShader(o,a(e.FRAGMENT_SHADER,se)),e.linkProgram(o),!e.getProgramParameter(o,e.LINK_STATUS))throw new Error(e.getProgramInfoLog(o)||"program");e.useProgram(o),e.bindBuffer(e.ARRAY_BUFFER,e.createBuffer()),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),e.STATIC_DRAW);let r=e.getAttribLocation(o,"aPos");e.enableVertexAttribArray(r),e.vertexAttribPointer(r,2,e.FLOAT,!1,0,0);let n={},c=e.getProgramParameter(o,e.ACTIVE_UNIFORMS);for(let d=0;d<c;d++){let w=e.getActiveUniform(o,d);n[w.name]=e.getUniformLocation(o,w.name)}let l=e.createTexture(),s=e.createTexture();e.uniform1i(n.uSdf,0),e.uniform1i(n.uCol,1);let m=!1,i=d=>{e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,d),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MAG_FILTER,e.LINEAR),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_S,e.CLAMP_TO_EDGE),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_T,e.CLAMP_TO_EDGE)};function g(d){e.activeTexture(e.TEXTURE0),e.bindTexture(e.TEXTURE_2D,l),e.pixelStorei(e.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!1),e.texImage2D(e.TEXTURE_2D,0,e.R16F,u,u,0,e.RED,e.FLOAT,d.sdf),i(e.LINEAR),e.activeTexture(e.TEXTURE1),e.bindTexture(e.TEXTURE_2D,s),e.pixelStorei(e.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!0),e.texImage2D(e.TEXTURE_2D,0,e.RGBA8,e.RGBA,e.UNSIGNED_BYTE,d.canvas),e.pixelStorei(e.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!1),e.generateMipmap(e.TEXTURE_2D),i(e.LINEAR_MIPMAP_LINEAR),m=!0}function p(d,w,h,R){if(m){e.viewport(0,0,w,h),e.uniform2f(n.uCenter,w/2,h/2),e.uniform1f(n.uTile,R),e.uniform1f(n.uTexSize,u),e.uniform1f(n.uBoxFrac,Z);for(let L in d){let A=d[L];typeof A=="number"&&n[L]&&e.uniform1f(n[L],A)}e.uniform3fv(n.uBg,d.uBg),e.uniform3fv(n.uPlateCol,d.uPlateCol),e.uniform3fv(n.uLogoCol,d.uLogoCol),e.uniform2fv(n.uLogoOff,d.uLogoOff),e.drawArrays(e.TRIANGLES,0,3)}}function b(){var d;(d=e.getExtension("WEBGL_lose_context"))==null||d.loseContext()}return{setLogo:g,render:p,dispose:b}}var ie=1.1,_=.5,$=t=>t.present+ie,D=t=>t<0?0:t>1?1:t,C=(t,e,a)=>t+(e-t)*a,S=(t,e,a)=>{let o=D((a-t)/(e-t));return o*o*(3-2*o)},I=(t,e,a)=>{let o=D((a-t)/(e-t));return o*o*o*(o*(o*6-15)+10)};function k(t){let e=t.replace("#","");e.length===3&&(e=e.replace(/./g,"$&$&"));let a=parseInt(e.slice(0,6),16)||0;return[(a>>16&255)/255,(a>>8&255)/255,(a&255)/255]}var K=([t,e,a])=>.2126*t+.7152*e+.0722*a;function E(t,e,a){if(t<=0)return 0;let o=2*Math.PI/e;if(a>=1)return 1-Math.exp(-o*t)*(1+o*t);let r=o*Math.sqrt(1-a*a);return 1-Math.exp(-a*o*t)*(Math.cos(r*t)+a*o/r*Math.sin(r*t))}var V=new Map;function Y(t,e,a){let o=`${t}/${e}/${a}`,r=V.get(o);if(r===void 0){let n=0,c=3;for(let l=0;l<40;l++){let s=(n+c)/2;E(s,e,a)<t?n=s:c=s}V.set(o,r=c)}return r}function ue(t,e,a=0){let o=e.present,r=e.keepPlate?1:0,n=1-e.bounce,c=E(t+.01,e.response,n),l=Y(.85,e.response,n)-.01,s=Y(.92,e.response,n)-.01,m=E(t-s,.4,1),i=1-S(.05,1,m),g=S(0,.08,t),p=e.drift*E(t-.3,2.2,1),b=.25*E(t,.7,1)+.75*I(0,e.glide,t),d=E(t-.5,2.4,1),w=E(t-o,.95,1),h=E(t-o-.05,.65,1),R=.15*e.bulge*(1-S(.4,.95,c)),L=(1+(e.startZoom-1)*(1-b))*(1-.045*d)*C(1,e.finalScale,w)*(1-.06*a),A=C(e.bevelWidth,Math.max(e.bevelWidth,.4),i),y=C(e.startSize,1,c)*(1+p)*(1+.14*h*(1-r))*(1-r*(.03*h+.06*a)),f=k(e.background);return{uPlateScale:y,uShapeN:C(2,e.corner,m),uCornerN:e.corner,uOptics:1-S(.55,1,h),uPlateAlpha:r?g*(1-a):g*(1-S(.45,1,h)),uLogoHalf:e.logoScale*L,uLogoOff:[e.logoOffset[0]*L,e.logoOffset[1]*L],uKeep:r,uSheen:e.sheen,uSweep:C(-1.6,1.6,I(.9,o-.1,t)),uLightAng:e.lightTurn*I(.4,o+.4,t),uBold:e.swell*.03*(1-b),uBlur:e.focus*.05*(1-S(.3,.95,c))+.03*a,uFrost:e.focus*(1-S(.5,.95,c)),uPinch:.38*e.stretch*S(.1,.9,m)*S(.75,.97,b),uTilt:e.tilt,uDome:R,uDrop:i,uRim:1+.8*i,uHalo:e.halo*(.5+.5*i)*(1-r*h),uShadow:Math.max(e.shadow*S(.45,.8,c)*(1-S(0,.6,m)),.8*e.shadow*r*h),uGhost:S(0,.03,t)*(1-S(.04,.08,t)),uRipR:1+.9*Math.max(0,t-l),uRipA:e.ripple*S(l,l+.06,t)*Math.exp(-Math.max(0,t-l)/.6),uBare:(1-r)*S(o-.25,o,t)*(1-a),uReach:A*y,uCornerPull:e.cornerPull,uStreak:e.edgeSmear,uWiden:e.cornerWidth,uSlab:.3*e.opticalDepth,uEtaSpread:.06,uFocus:e.cornerFocus,uFocusK:1,uFocusSplit:.056*e.colorBleed,uRimLine:.09,uCornerOn:S(.35,1,m),uGlow:.012*e.colorBleed,uFaceDisp:.012*e.dispersion,uVivid:.85,uDissolve:h,uDisp:e.dispersion,uDouble:e.doubleBevel,uBevelW:A*(1-h),uSpec:e.specular,uIconPlate:e.iconPlate?1:0,uUseColor:e.originalColors?1:0,uLightScene:K(f)>.5?1:0,uLightGlass:K(e.iconPlate?k(e.plateColor):f)>.5?1:0,uBg:f,uPlateCol:k(e.plateColor),uLogoCol:k(e.logoColor)}}function ce(t,e){let a=document.createElement("canvas");a.setAttribute("aria-hidden","true"),a.style.cssText="position:absolute;inset:0;width:100%;height:100%;display:block",t.appendChild(a);let o=null;try{o=X(a)}catch(f){console.error(f)}if(!o)return a.remove(),null;let r=window.matchMedia("(prefers-reduced-motion: reduce)").matches,n=null,c=r?1.4:0,l=!r,s=0,m=0,i=!0,g=!1,p=!1,b=0,d=0;function w(f){b=0;let x=Math.min(.1,(f-d)/1e3);d=f;let{settings:v,loop:P,speed:j,time:O}=e.current,F=$(v);if(O!==void 0)l=!1,c=O,m=D((O-F-Math.max(.05,v.hold))/_);else if(l&&n)if(s>0){s-=x;let T=m;m=D(1-s/_),s<=0&&(s=0,m=0,c=0),(m!==T||c===0)&&(i=!0)}else c+=x*j,c>=F&&(c=F,P?s=Math.max(.05,v.hold)+_:l=!1),i=!0;if(i&&n&&o&&!p){let T=Math.min(window.devicePixelRatio||1,2),U=a.clientWidth,W=a.clientHeight,M=Math.max(1,Math.round(U*T)),B=Math.max(1,Math.round(W*T));(a.width!==M||a.height!==B)&&(a.width=M,a.height=B);let Q=Math.min(v.tileSize,Math.min(U,W)/1.75);o.render(ue(Math.min(c,F),v,m),M,B,Q*T),i=!1}g&&l&&n&&!p&&(b=requestAnimationFrame(w))}function h(){b||!g||p||(d=performance.now(),b=requestAnimationFrame(w))}let R=new IntersectionObserver(([f])=>{g=f.isIntersecting,g?h():b&&(cancelAnimationFrame(b),b=0)});R.observe(t);let L=new ResizeObserver(()=>{i=!0,h()});L.observe(t);let A=f=>{f.preventDefault(),p=!0},y=()=>{p=!1;try{o=X(a),o&&n&&o.setLogo(n)}catch(f){console.error(f)}i=!0,h()};return a.addEventListener("webglcontextlost",A),a.addEventListener("webglcontextrestored",y),{setLogo(f){n=f,o==null||o.setLogo(f),r||(c=0,l=!0,s=0,m=0),i=!0,h()},replay(){c=0,l=!0,s=0,m=0,i=!0,h()},invalidate(){i=!0,h()},dispose(){b&&cancelAnimationFrame(b),R.disconnect(),L.disconnect(),a.removeEventListener("webglcontextlost",A),a.removeEventListener("webglcontextrestored",y),o==null||o.dispose(),a.remove()}}}var fe='<svg xmlns="http://www.w3.org/2000/svg" viewBox="464 182 352 458"><path d="M541 285 V236 H738 L636 396" fill="none" stroke="#000" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><path d="M517 462 A123 123 0 1 0 694 352" fill="none" stroke="#000" stroke-width="48" stroke-linecap="round"/></svg>';function me(){let t=document.getElementById("ttglass");if(!t)return;let e=()=>{t.style.opacity="0",setTimeout(()=>t.remove(),450)},o=document.documentElement.dataset.theme==="dark"?{...z.dark,iconPlate:!1,finalScale:.8,logoScale:.6,startZoom:2.3,background:"#0c0a09",plateColor:"#1c1917",logoColor:"#ec6726",hold:1}:{...z.light,logoScale:.6,finalScale:.8,startZoom:2.3,background:"#FAFAF9",logoColor:"#ec6726"},n=ce(t,{current:{settings:o,loop:!1,speed:1.15,time:void 0}});if(!n){e();return}let c=!1,l=()=>{c||(c=!0,e(),setTimeout(()=>n.dispose(),500))};t.addEventListener("click",l),re(fe).then(s=>{n.setLogo(s),setTimeout(l,$(o)/1.15*1e3+350)},()=>l()),setTimeout(l,7e3)}me();})();
