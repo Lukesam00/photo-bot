@@ -129,6 +129,23 @@ h2 .dim,h2 em{color:var(--dim);font-style:normal}
 .cts a{color:#F2F1E6;font-weight:500}
 footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:22px 0 30px}
 .wa{position:fixed;right:14px;bottom:14px;z-index:40;width:48px;height:48px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.wkg{display:grid;gap:14px}
+.wk{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.wkv{position:relative;display:flex;align-items:center;gap:14px;height:150px;padding:0 24px;color:#fff;overflow:hidden}
+.wkv::after{content:"";position:absolute;inset-inline-end:-40px;top:-50px;width:190px;height:190px;border:1px solid rgba(255,255,255,.22);border-radius:36px;rotate:18deg;box-shadow:0 0 0 30px rgba(255,255,255,.06)}
+.wkv.mf{background:linear-gradient(135deg,#3E8E5A,#1F5C3A)}.wkv.sg{background:linear-gradient(135deg,#2B3550,#151B2C)}
+.wkm{display:grid;place-items:center;width:54px;height:54px;border-radius:15px;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);font:600 24px "Inter Tight",Inter,sans-serif}
+.wkn{font:600 22px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+.wkv .pill{position:absolute;inset-inline-end:16px;bottom:14px;z-index:1}
+.wkb{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.wkb h3{margin:0 0 8px;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.wkb p{margin:0 0 16px;color:var(--muted);font-size:15px}
+.wkb .tk{margin-bottom:20px}
+.wkl{margin-top:auto;display:inline-flex;gap:8px;align-items:center;font-weight:600;color:var(--g)}
+.wkc{margin-top:14px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;background:var(--pan);border:1px dashed var(--line2);border-radius:18px;padding:22px 24px}
+.wkc h3{margin:0 0 4px;font-size:19px;font-weight:600;letter-spacing:-.015em}.wkc p{margin:0;color:var(--muted);font-size:15px}
+@media (min-width:800px){.wkg{grid-template-columns:1fr 1fr}}
+@media (max-width:799px){.wkc .bt{flex:1 1 100%}}
 main{overflow-x:clip}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -153,7 +170,7 @@ html[dir="rtl"] .wa{right:auto;left:14px}
 <a class="ann" href="https://photo.threetimes.tech" target="_blank" rel="noopener"><span data-dv="ފޮޓޯ ބޮޓް: ސައިން އަޕް ކުރުމުން 5 ކްރެޑިޓް ހިލޭ">Photo Bot: 5 free credits when you sign up</span> <span class="arr">→</span></a>
 <header class="top" id="hdr"><div class="w">
 <a class="logo" href="#top" aria-label="3 TIMES home"><svg width="20" height="27" viewBox="488 206 304 410" aria-hidden="true"><path d="M541 285 V236 H738 L636 396" fill="none" stroke="currentColor" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><path d="M517 462 A123 123 0 1 0 694 352" fill="none" stroke="currentColor" stroke-width="48" stroke-linecap="round"/></svg><span>TIMES</span></a>
-<nav class="m" aria-label="Main"><a href="#products" data-dv="ޚިދުމަތްތައް">Products</a><a href="#pricing" data-dv="އަގުތައް">Pricing</a><a href="#contact" data-dv="ގުޅުއްވުމަށް">Contact</a><i class="mk"></i></nav>
+<nav class="m" aria-label="Main"><a href="#products" data-dv="ޚިދުމަތްތައް">Products</a><a href="#work" data-dv="ޕްރޮޖެކްޓްތައް">Projects</a><a href="#pricing" data-dv="އަގުތައް">Pricing</a><a href="#contact" data-dv="ގުޅުއްވުމަށް">Contact</a><i class="mk"></i></nav>
 <button class="ib" id="langbtn" type="button" lang="dv" aria-label="ދިވެހި ބަހުން ބައްލަވާ">ދިވެހި</button>
 <button class="ib" id="ttmode" type="button" aria-label="Switch light or dark mode"></button>
 <a class="bt" href="https://photo.threetimes.tech" target="_blank" rel="noopener"><span data-dv="ފޮޓޯ ބޮޓް ހިލޭ ބައްލަވާ">Try Photo Bot free</span></a>
@@ -197,6 +214,21 @@ html[dir="rtl"] .wa{right:auto;left:14px}
 <div class="cta" style="justify-content:flex-start"><a class="bt" href="https://tax.threetimes.tech" target="_blank" rel="noopener"><span data-dv="އެޕް ހުޅުވާ">Open the app</span></a></div>
 <details class="vd"><summary class="m" data-dv="27 ސިކުންތުގެ ވީޑިއޯ ބައްލަވާ">▸ Watch the 27-second video</summary><video controls playsinline preload="none" poster="https://photo.threetimes.tech/video/input-tax.jpg"><source src="https://photo.threetimes.tech/video/input-tax.mp4" type="video/mp4"></video></details>
 </div></article>
+</div></section>
+
+<section id="work" style="padding-top:0"><div class="w">
+<div class="ph rv">
+<span class="kick" data-dv="އަޅުގަނޑުމެންގެ މަސައްކަތް">Our work</span>
+<h2><span data-dv="އަޅުގަނޑުމެން ހެދި ޕްރޮޖެކްޓްތައް.">Projects we built.</span> <span class="dim" data-dv="ދެން ތިޔަ ވިޔަފާރީގެ ވެބްސައިޓް.">Yours can be next.</span></h2>
+<p data-dv="ދިވެހި ވިޔަފާރިތަކަށް ހެދި ލައިވް އެޕްތައް. ހުޅުވާ ބައްލަވާ.">Live apps we made for Maldivian businesses. Open them and have a look.</p>
+</div>
+<div class="wkg">
+<article class="wk rv"><a class="wkv mf" href="https://marginfree.online" target="_blank" rel="noopener" aria-label="MARGIN FREE"><span class="wkm" aria-hidden="true">M</span><span class="wkn" dir="ltr">MARGIN FREE</span><span class="pill"><i></i><span data-dv="ލައިވް">Live</span></span></a>
+<div class="wkb"><span class="kick" data-dv="ގްރޮސަރީ އޯޑަރު">Grocery ordering</span><h3 dir="ltr">MARGIN FREE</h3><p data-dv="ކަސްޓަމަރުން ފޯނުން ގްރޮސަރީ އޯޑަރު ކުރުމުން ފިހާރައިން ގެއަށް ޑެލިވަރ ކޮށްދޭ.">Customers order groceries from their phone and the shop delivers to the door.</p><ul class="tk"><li data-dv="މޯބައިލް ނަންބަރާއި ޕިން އިން ލޮގިން">Sign in with mobile number and PIN</li><li data-dv="އޯޑަރު، ޕްރޮޑަކްޓް އަދި އަގުތަކަށް ސްޓާފް ކޮންސޯލް">Staff console for orders, products and prices</li><li data-dv="ކަސްޓަމަރު ލިސްޓާއި ބޭންކް ތަފްސީލު">Customer list and bank details</li></ul><a class="wkl" href="https://marginfree.online" target="_blank" rel="noopener"><bdi dir="ltr">marginfree.online</bdi> <span class="arr" aria-hidden="true">→</span></a></div></article>
+<article class="wk rv"><a class="wkv sg" href="https://solidgas.app" target="_blank" rel="noopener" aria-label="SOLID Gas"><span class="wkm" aria-hidden="true">S</span><span class="wkn" dir="ltr">SOLID Gas</span><span class="pill"><i></i><span data-dv="ލައިވް">Live</span></span></a>
+<div class="wkb"><span class="kick" data-dv="ގޭސް އޯޑަރު">Gas ordering</span><h3 dir="ltr">SOLID Gas</h3><p data-dv="ކަސްޓަމަރުން ލޮގިން ކޮށްގެން ފޯނުން ގޭސް އޯޑަރު ކުރެވޭ ގޭސް ޑިސްޓްރިބިއުޝަން އެޕެއް.">A gas distribution app where customers sign in and order gas from their phone.</p><ul class="tk"><li data-dv="ދިވެހި އަދި އިނގިރޭސި">Dhivehi and English</li><li data-dv="މޯބައިލް ނަންބަރާއި ޕިން އިން ލޮގިން">Sign in with mobile number and PIN</li><li data-dv="ލައިޓް އަދި ޑާކް މޯޑް">Light and dark mode</li></ul><a class="wkl" href="https://solidgas.app" target="_blank" rel="noopener"><bdi dir="ltr">solidgas.app</bdi> <span class="arr" aria-hidden="true">→</span></a></div></article>
+</div>
+<div class="wkc rv"><div><h3 data-dv="ތިޔަ ވިޔަފާރިއަށް ވެބްސައިޓެއް ނުވަތަ އެޕެއް ބޭނުންތަ؟">Need a website or app for your business?</h3><p data-dv="ބޭނުންވާ ގޮތް ވިދާޅުވުމުން، ޑެމޯއަކާއި އަގެއް ފޮނުވާނަން.">Tell us what you need and we will send a demo and a price.</p></div><a class="bt" href="https://wa.me/9609936052?text=Hi%203%20TIMES%2C%20I%20would%20like%20a%20website%20or%20app%20for%20my%20business." target="_blank" rel="noopener"><span data-dv="ހަދައިދިނުމަށް އެދޭ">Ask us to build yours</span></a></div>
 </div></section>
 
 <section id="pricing" style="padding-top:0"><div class="w">
