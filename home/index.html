@@ -147,6 +147,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;pa
 .wkc h3{margin:0 0 4px;font-size:19px;font-weight:600;letter-spacing:-.015em}.wkc p{margin:0;color:var(--muted);font-size:15px}
 @media (min-width:800px){.wkg{grid-template-columns:1fr 1fr}}
 @media (max-width:799px){.wkc .bt{flex:1 1 100%}}
+.seew{margin:14px 0 0;font-size:14.5px;font-weight:600}.seew a{color:var(--g);text-decoration:underline;text-underline-offset:4px}
 main{overflow-x:clip}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -186,6 +187,7 @@ html[dir="rtl"] .wa{right:auto;left:14px}
 <p class="lead" data-dv="ޕްރޮޑަކްޓްގެ ފޮޓޯއެއް ނުވަތަ ސަޕްލަޔަރުގެ ބިލެއް ފޮނުއްވުމުން، ނިމިފައިވާ ޕޯސްޓަރެއް ނުވަތަ އިންޕުޓް ޓެކްސް ސްޓޭޓްމަންޓެއް ލިބޭނެ.">Send a product photo or a supplier bill and get back a finished poster or an Input Tax Statement.</p>
 <div class="cta"><a class="bt" href="https://photo.threetimes.tech" target="_blank" rel="noopener"><span data-dv="ފޮޓޯ ބޮޓް ހިލޭ ބައްލަވާ">Try Photo Bot free</span></a><a class="bt gh" href="#products"><span data-dv="މަސައްކަތް ކުރާ ގޮތް ބައްލަވާ">See how it works</span></a></div>
 <p class="free" data-dv="ފެށުމަށް 5 ކްރެޑިޓް ހިލޭ. ކާޑެއް ބޭނުމެއް ނުވޭ.">5 free credits to start. No card needed.</p>
+<p class="seew"><a href="#work"><span data-dv="އަޅުގަނޑުމެން ހެދި ޕްރޮޖެކްޓްތައް ބައްލަވާ">See projects we built</span> <span class="arr" aria-hidden="true">→</span></a></p>
 <div class="stage" dir="ltr" aria-hidden="true">
 <svg class="wire" viewBox="0 0 1000 420" preserveAspectRatio="none"><path d="M0 120H150Q170 120 170 140V190Q170 210 190 210H400"/><path d="M0 300H110Q130 300 130 280V250Q130 230 150 230H400"/><path d="M1000 120H850Q830 120 830 140V190Q830 210 810 210H600"/><path d="M1000 300H890Q870 300 870 280V250Q870 230 850 230H600"/><path class="run" d="M0 120H150Q170 120 170 140V190Q170 210 190 210H400"/><path class="run r2" d="M1000 300H890Q870 300 870 280V250Q870 230 850 230H600"/></svg>
 <figure class="fc f1"><img src="https://photo.threetimes.tech/samples/p1.jpg" alt=""><figcaption><i></i><span data-dv="ޕޯސްޓަރު ތައްޔާރު">Poster ready</span></figcaption></figure>
@@ -300,7 +302,7 @@ document.querySelectorAll('.psw button').forEach(function(x){x.addEventListener(
 
 
 
-lang(sv==='dv'?'dv':'en');mark();watch();
+lang(sv==='dv'?'dv':'en');mark();watch();setTimeout(function(){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})},3500);
 })();
 </script>
 </body>
